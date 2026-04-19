@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_head %}
+<script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.152.2/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.152.2/examples/jsm/"
+        }
+    }
+    </script>
+{% endblock %}
+{% block content %}
+<main>
+        <section class="Home hero" id="HomePage" aria-label="Hero" dir="rtl" style="position: relative;">
+            <div class="hero-copy">
+                <h1 class="hero-title">
+                      وفر النهاردة<br>
+                    تنور بكرة
+                </h1>
+            </div>
+            <div class="hero-rule" aria-hidden="true"></div> 
+            <div class="hero-visual" id="heroAiNotifCenter" style="position: relative; display: flex; align-items: center; justify-content: center;">
+                <div class="hero-notif-glass">
+                    <div class="hero-notif-header">
+                        <span class="hero-notif-title"><i class="fa-solid fa-bolt-lightning"></i> نظام إشعارات الأجهزة</span>
+                        <button type="button" id="heroNotifClearAll" class="hero-notif-clear"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                    <div id="heroNotifList" class="hero-notif-list">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section section--tint" id="consumption" aria-labelledby="consumption-heading" dir="rtl">
+            <div class="consumption-panel">
+                <div class="consumption-copy">
+                    <h2 class="consumption-title" id="consumption-heading">
+                        اعرف استهلاكك<br>
+                        وإيه احتياجاتك
+                    </h2>
+                    <div class="consumption-actions">
+                        <a class="btn-primary btn-add" href="add-device.html">إضافة جهاز +</a>
+                        <a class="btn-outline consumption-cta" href="usage-overview.html">نظرة على الاستهلاك</a>
+                    </div>
+                </div>
+                <div class="consumption-lamp-wrap lamp-3d-wrap" id="lamp3d-container">
+                    <div id="lamp3d-canvas" class="lamp-3d-canvas" aria-label="نموذج مصباح ثلاثي الأبعاد"></div>
+                    <button type="button" id="toggleLampBtn" class="lamp-3d-toggle">Turn lamp off</button>
+                </div>
+            </div>
+        </section>
+        <section class="section section--pattern contact-section" id="contact" aria-labelledby="contact-heading-ar">
+            <div class="contact-shell">
+                <div class="contact-card">
+                    <div class="contact-aside" dir="rtl">
+                        <h2 class="contact-heading-ar" id="contact-heading-ar">
+                            خليك خطوة بخطوة معانا
+                        </h2>
+                        <div class="contact-chip">
+                            <span>01008292234</span>
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        </div>
+                        <div class="contact-chip">
+                            <span>Alexandria</span>
+                            <i class="fa-solid fa-house" aria-hidden="true"></i>
+                        </div>
+                        <div class="contact-chip">
+                            <span>voltstrike.business@gmail.com </span>
+                            <i class="fa-solid fa-at" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <div class="contact-form-panel" dir="ltr">
+                        <h3 class="contact-heading-en">Contact us</h3>
+                        <form class="contact-form" action="#" method="get">
+                            <div>
+                                <label for="cu-name">Username</label>
+                                <input id="cu-name" name="username" type="text" placeholder="ضع اسمك"
+                                    autocomplete="name">
+                            </div>
+                            <div>
+                                <label for="cu-email">Email</label>
+                                <input id="cu-email" name="email" type="email" placeholder="بريدك الإلكتروني"
+                                    autocomplete="email">
+                            </div>
+                            <button type="submit" class="btn-primary">Send</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/home-notifications-v2.js' %}"></script>
+<script type="module" src="{% static 'js/lamp-3d.js' %}"></script>
+{% endblock %}

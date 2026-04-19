@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Your devices — Volt Strike{% endblock %}
+{% block body_class %}page-receipt{% endblock %}
+{% block content %}
+<main class="page-main">
+        <div class="receipt-wrap" dir="rtl">
+            <header class="receipt-header">
+                <h1>تأكد من أجهزتك</h1>
+            </header>
+            <div id="items-container" class="receipt-body"></div>
+            <footer class="receipt-footer">
+                <a href="devices.html" class="btn-primary">إضافة أجهزة</a>
+                <button type="button" class="btn-ghost" id="clearReceiptBtn">مسح القائمة</button>
+            </footer>
+        </div>
+    </main>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/toast.js' %}"></script>
+<script src="{% static 'js/confirm-dialog.js' %}"></script>
+<script src="{% static 'js/receipt.js' %}"></script>
+{% endblock %}

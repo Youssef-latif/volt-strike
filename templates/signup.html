@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign Up - Volt Strike{% endblock %}
+{% block body_class %}page-devices page-auth{% endblock %}
+{% block content %}
+<main class="auth-main">
+        <section class="auth-shell">
+            <div class="auth-panel auth-panel--copy">
+                <p class="auth-kicker">New to Volt Strike</p>
+                <h1>Build your smart energy profile</h1>
+                <p>Create your account and start tracking electricity usage in minutes.</p>
+                <ul class="auth-points" dir="ltr">
+                    <li><i class="fa-solid fa-plus"></i> Add devices quickly</li>
+                    <li><i class="fa-solid fa-receipt"></i> Better bill visibility</li>
+                    <li><i class="fa-solid fa-lightbulb"></i> Smarter power habits</li>
+                </ul>
+            </div>
+
+            <div class="auth-panel">
+                <h2>Create account</h2>
+                <form id="signupForm" class="auth-form" novalidate>
+                    <div style="position: relative; width: 100px; height: 100px; margin: 0 auto 24px;">
+                        <label for="signupPhoto" style="cursor: pointer; display: block; width: 100%; height: 100%; border-radius: 50%; position: relative; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: filter 0.2s;">
+                            <img id="avatarPreviewImg" src="" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: none;">
+                            <div id="avatarFallback" style="width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, var(--vs-accent), #059669); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 36px;"><i class="fa-solid fa-user"></i></div>
+                            <div style="position: absolute; bottom: -4px; right: -4px; background: var(--vs-bg-mid); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 3px solid var(--vs-bg); box-shadow: 0 2px 5px rgba(0,0,0,0.3); transition: transform 0.2s;">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+                        </label>
+                        <input type="file" id="signupPhoto" accept="image/*" style="display: none;">
+                    </div>
+
+                    <label for="signupName">Full name</label>
+                    <input id="signupName" name="name" type="text" autocomplete="name" placeholder="Your full name"
+                        required>
+
+                    <label for="signupEmail">Email</label>
+                    <input id="signupEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"
+                        required>
+
+                    <label for="signupPassword">Password</label>
+                    <input id="signupPassword" name="password" type="password" autocomplete="new-password"
+                        placeholder="Create a strong password" required>
+
+                    <button type="submit" class="btn-primary auth-submit">Sign Up</button>
+                </form>
+
+
+                <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+                <p id="authMessage" class="auth-message" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

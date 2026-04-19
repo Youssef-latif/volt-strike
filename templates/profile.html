@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Profile Settings - Volt Strike{% endblock %}
+{% block body_class %}page-devices page-auth page-profile{% endblock %}
+{% block content %}
+<main class="auth-main">
+    <section class="auth-shell" style="max-width: 600px; margin: 40px auto;">
+        <div class="auth-panel" style="width: 100%;">
+            <h2>Profile Settings</h2>
+            <form id="profileForm" class="auth-form" novalidate>
+                <div style="position: relative; width: 100px; height: 100px; margin: 0 auto 24px;">
+                    <label for="profilePhoto" style="cursor: pointer; display: block; width: 100%; height: 100%; border-radius: 50%; position: relative; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: filter 0.2s;">
+                        <img id="profileAvatarPreview" src="" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: none;">
+                        <div id="profileAvatarFallback" style="width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, var(--vs-accent), #059669); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 36px;"><i class="fa-solid fa-user"></i></div>
+                        <div style="position: absolute; bottom: -4px; right: -4px; background: var(--vs-bg-mid); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; border: 3px solid var(--vs-bg); box-shadow: 0 2px 5px rgba(0,0,0,0.3); transition: transform 0.2s;">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                    </label>
+                    <input type="file" id="profilePhoto" accept="image/*" style="display: none;">
+                </div>
+
+                <label for="profileName">Full name</label>
+                <input id="profileName" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+
+                <label for="profileEmail">Email</label>
+                <input id="profileEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label for="profilePassword">New Password <small>(leave blank to keep current)</small></label>
+                <input id="profilePassword" name="password" type="password" autocomplete="new-password" placeholder="Create a strong password">
+
+                <button type="submit" class="btn-primary auth-submit" id="profileSubmitBtn">Save Changes</button>
+            </form>
+
+            <p id="profileMessage" class="auth-message" aria-live="polite" style="margin-top: 16px;"></p>
+
+            <div class="auth-divider" style="margin: 40px 0 20px;"><span>Danger Zone</span></div>
+            <div style="background: rgba(255, 59, 48, 0.1); border: 1px solid rgba(255, 59, 48, 0.3); border-radius: 12px; padding: 20px;">
+                <h3 style="color: #ff3b30; margin-top: 0; font-size: 18px;">Format Account Data</h3>
+                <p style="font-size: 14px; opacity: 0.8; margin-bottom: 20px;">This will permanently delete all your tracked devices and meter snapshots. Your login account will remain active. This action cannot be undone.</p>
+                <button type="button" id="formatDataBtn" style="background: #ff3b30; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; transition: background 0.2s;">
+                    Format My Data
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/profile.js' %}"></script>
+{% endblock %}

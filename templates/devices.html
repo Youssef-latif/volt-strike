@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Your Devices Review — Volt Strike{% endblock %}
+{% block body_class %}page-devices{% endblock %}
+{% block content %}
+<main class="page-main" dir="rtl">
+        <section class="devices-panel devices-manager">
+            <div class="devices-actions">
+                <button type="button" class="btn-success" id="addNewDeviceBtn" title="أضف جهاز جديد">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> اضافة جهاز جديد
+                </button>
+                <button type="button" class="btn-success" id="powerOnAllBtn" title="تشغيل كل الأجهزة">
+                    <i class="fa-solid fa-bolt" aria-hidden="true"></i> تشغيل الكل
+                </button>
+                <button type="button" class="btn-danger" id="powerOffAllBtn" title="إيقاف كل الأجهزة">
+                    <i class="fa-solid fa-power-off" aria-hidden="true"></i> ايقاف الكل
+                </button>
+                <button type="button" class="btn-danger" id="clearDevicesBtn" title="مسح كل الأجهزة">
+                    <i class="fa-solid fa-trash" aria-hidden="true"></i> حذف الكل
+                </button>
+            </div>
+
+            <h1 class="devices-panel__title">مراجعة أجهزتك</h1>
+
+            <div id="devicesCards" class="devices-cards" aria-live="polite"></div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/toast.js' %}"></script>
+<script src="{% static 'js/confirm-dialog.js' %}"></script>
+<script src="{% static 'js/devices-v2.js' %}"></script>
+{% endblock %}

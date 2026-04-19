@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="{% block meta_description %}Volt Strike — منصة مصرية لترشيد استهلاك الكهرباء وتقدير الفواتير.{% endblock %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="{% static 'volt_strike_logo_new.png' %}" type="image/png">
+    <title>{% block title %}Volt Strike{% endblock %}</title>
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+    <header class="nav-wrap" aria-label="Main navigation" dir="ltr">
+        <nav class="navbar electric" role="navigation">
+            <a class="brand" href="index.html#HomePage">
+                <img src="{% static 'VOLTSTRIKE energy logo design.PNG' %}" width="132" height="48" alt="Volt Strike">
+            </a>
+            <ul class="nav-list" role="menubar">
+                <li class="nav-item" role="none">
+                    <a class="nav-link" href="index.html#HomePage" role="menuitem">Home</a>
+                </li>
+
+                <li class="nav-item dropdown" role="none">
+                    <button class="dropbtn" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                        Devices<span class="chev" aria-hidden="true">▾</span>
+                    </button>
+                    <div class="dropdown-menu electric" role="menu">
+                        <a href="devices.html" role="menuitem">Your devices</a>
+                        <a href="usage-overview.html" role="menuitem">Usage overview</a>
+                        <a href="add-device.html" role="menuitem">Add Device</a>
+                        <a href="electricity-meter.html" role="menuitem">Electricity meter</a>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown" role="none">
+                    <button class="dropbtn" type="button" role="menuitem" aria-haspopup="true">
+                        Account<span class="chev" aria-hidden="true">▾</span>
+                    </button>
+                    <div class="dropdown-menu electric" role="menu">
+                        <a href="login.html" role="menuitem">Login</a>
+                        <a href="signup.html" role="menuitem">SignUp</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer" dir="ltr">
+        <ul class="footer-links">
+            <li><a href="index.html#HomePage">Home</a></li>
+            <li><a href="devices.html">Your devices</a></li>
+            <li><a href="usage-overview.html">Usage overview</a></li>
+            <li><a href="add-device.html">Add Device</a></li>
+            <li><a href="electricity-meter.html">Electricity meter</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">SignUp</a></li>
+        </ul>
+        <p class="footer-copyright">© <span id="y"></span> Volt Strike</p>
+    </footer>
+
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+    <script src="{% static 'js/all.min.js' %}"></script>
+</body>
+
+</html>

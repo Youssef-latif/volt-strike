@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Login - Volt Strike{% endblock %}
+{% block body_class %}page-devices page-auth{% endblock %}
+{% block content %}
+<main class="auth-main">
+        <section class="auth-shell">
+            <div class="auth-panel auth-panel--copy">
+                <p class="auth-kicker">Welcome back</p>
+                <h1>Secure login for your energy dashboard</h1>
+                <p>Access your saved devices, usage stats, and quick controls in one place.</p>
+                <ul class="auth-points" dir="ltr">
+                    <li><i class="fa-solid fa-bolt"></i> Fast and private</li>
+                    <li><i class="fa-solid fa-chart-line"></i> Real-time usage overview</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> Protected account flow</li>
+                </ul>
+            </div>
+
+            <div class="auth-panel">
+                <h2>Login</h2>
+                <form id="loginForm" class="auth-form" novalidate>
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"
+                        required>
+
+                    <label for="loginPassword">Password</label>
+                    <input id="loginPassword" name="password" type="password" autocomplete="current-password"
+                        placeholder="Enter your password" required>
+
+                    <button type="submit" class="btn-primary auth-submit">Login</button>
+                </form>
+
+
+                <p class="auth-switch">No account yet? <a href="signup.html">Create one</a></p>
+                <p id="authMessage" class="auth-message" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

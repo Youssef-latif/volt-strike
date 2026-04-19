@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard - Volt Strike{% endblock %}
+{% block body_class %}page-devices{% endblock %}
+{% block content %}
+<main class="page-main" dir="ltr">
+        <section class="devices-panel">
+            <h1 class="devices-panel__title">Admin Dashboard</h1>
+            <div class="usage-stats">
+                <article class="usage-stat-card"><span>Total users</span><strong id="dashUsers">-</strong></article>
+                <article class="usage-stat-card"><span>Total devices</span><strong id="dashDevices">-</strong></article>
+                <article class="usage-stat-card"><span>Users with devices</span><strong
+                        id="dashUsersWithDevices">-</strong></article>
+                <article class="usage-stat-card"><span>Avg devices/user</span><strong id="dashAvg">-</strong></article>
+            </div>
+            <div id="dashTableWrap"></div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

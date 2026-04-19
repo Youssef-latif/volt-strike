@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}نظرة على الاستهلاك — Volt Strike{% endblock %}
+{% block body_class %}page-devices page-usage{% endblock %}
+{% block content %}
+<main class="page-main page-main--usage" dir="rtl">
+    <section class="usage-hero">
+        <p class="usage-hero__eyebrow">Volt Strike · تحليل الاستهلاك</p>
+        <h1 class="usage-hero__title">نظرة على الاستهلاك من أجهزتك</h1>
+        <p class="usage-hero__lead">
+            البيانات من <strong>قائمة أجهزتك</strong> فقط. اختر جهازاً لعرض التفاصيل، وحدّد بعلامة ما يُدرج في
+            الإجمالي والرسم البياني. لتعديل القدرة أو ساعات التشغيل استخدم صفحة <strong>إضافة جهاز</strong> (الحقول
+            الاختيارية هناك).
+        </p>
+        <div class="usage-hero__links">
+            <a class="btn-success usage-hero__btn" href="devices.html"><i class="fa-solid fa-table-cells"></i>
+                أجهزتك</a>
+            <a class="btn-outline usage-hero__btn" href="add-device.html"><i class="fa-solid fa-plus"></i> إضافة
+                جهاز</a>
+            <a class="btn-outline usage-hero__btn" href="electricity-meter.html"><i class="fa-solid fa-camera"></i>
+                صورة العداد</a>
+        </div>
+    </section>
+    <div id="usageEmpty" class="usage-empty" hidden>
+        <p>لا توجد أجهزة بعد. أضف جهازاً لعرض التقديرات.</p>
+        <a class="btn-calc" href="add-device.html">إضافة جهاز</a>
+    </div>
+    <div id="usageContent" class="usage-content" hidden>
+        <section class="usage-pick-section" aria-labelledby="pick-heading">
+            <h2 class="usage-section-title" id="pick-heading">أجهزتك — اختر وضبط الملخص</h2>
+            <p class="usage-pick-hint">انقر على بطاقة لعرض التفاصيل. علامة «في الملخص» تتحكم في ظهور الجهاز في
+                الإجمالي والرسم.</p>
+            <div id="usageDeviceGrid" class="usage-device-grid" role="list"></div>
+        </section>
+        <section class="usage-kpi-section" aria-label="مؤشرات الأداء">
+            <div class="usage-kpi-grid">
+                <article class="usage-kpi-card">
+                    <div class="usage-kpi-card__icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="usage-kpi-card__data">
+                        <span class="usage-kpi-card__label" id="statLabelKwh">ك.و.س شهري (تقدير)</span>
+                        <strong class="usage-kpi-card__value" id="statTotalKwh">—</strong>
+                    </div>
+                </article>
+                <article class="usage-kpi-card usage-kpi-card--accent">
+                    <div class="usage-kpi-card__icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    <div class="usage-kpi-card__data">
+                        <span class="usage-kpi-card__label" id="statLabelCost">تكلفة شهرية (ج.م)</span>
+                        <strong class="usage-kpi-card__value" id="statTotalCost">—</strong>
+                    </div>
+                </article>
+                <article class="usage-kpi-card usage-kpi-card--danger">
+                    <div class="usage-kpi-card__icon"><i class="fa-solid fa-fire"></i></div>
+                    <div class="usage-kpi-card__data">
+                        <span class="usage-kpi-card__label">أعلى جهاز استهلاكاً</span>
+                        <strong class="usage-kpi-card__value" id="statTopDrainer">—</strong>
+                    </div>
+                </article>
+                <article class="usage-kpi-card usage-kpi-card--warning">
+                    <div class="usage-kpi-card__icon"><i class="fa-solid fa-calendar-days"></i></div>
+                    <div class="usage-kpi-card__data">
+                        <span class="usage-kpi-card__label">المتوسط اليومي (ج.م)</span>
+                        <strong class="usage-kpi-card__value" id="statDailyCost">—</strong>
+                    </div>
+                </article>
+            </div>
+            <div class="usage-tier-tracker">
+                <div class="usage-tier-header">
+                    <span class="usage-tier-title">الشريحة الحالية: <strong id="currentTierName">الشريحة الأولى (0 -
+                            50)</strong></span>
+                    <span class="usage-tier-remaining" id="tierRemainingText">متبقي 50 ك.و.س للشريحة التالية</span>
+                </div>
+                <div class="usage-tier-bar">
+                    <div class="usage-tier-bar__fill" id="tierProgressBar" style="width: 0%;"></div>
+                </div>
+                <div class="usage-tier-markers">
+                    <span>50</span>
+                    <span>100</span>
+                    <span>200</span>
+                    <span>350</span>
+                    <span>650</span>
+                    <span>1000</span>
+                </div>
+            </div>
+        </section>
+        <section class="usage-master-chart-panel" aria-label="رسم بياني لاستهلاك الأجهزة">
+            <div class="simulator-header"
+                style="margin-bottom: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+                <h3 class="usage-section-title" id="masterGraphTitle" style="font-size:1.3rem; margin:0;"><i
+                        class="fa-solid fa-chart-simple"></i> مقارنة الاستهلاك (ك.و.س)</h3>
+                <div class="usage-view-toggle" role="group" aria-label="نوع الرسم البياني" style="margin: 0;">
+                    <button type="button" class="usage-view-btn is-active" id="graphModeAll">كل الأجهزة</button>
+                    <button type="button" class="usage-view-btn" id="graphModeSingle">تحليل الجهاز المحدد</button>
+                </div>
+            </div>
+            <div class="usage-chart-wrap" style="height: 350px; position: relative;">
+                <canvas id="usageMasterChart" role="img"></canvas>
+            </div>
+        </section>
+        <section class="usage-simulator-section" aria-label="لوحة التحكم والمحاكاة">
+            <div class="simulator-header">
+                <h2 class="usage-section-title"><i class="fa-solid fa-sliders"></i> لوحة تحكم استهلاك الجهاز</h2>
+                <p class="usage-section-desc">قم بتعديل مؤشرات الجهاز لمعرفة تأثيرها الفوري على فاتورتك.</p>
+            </div>
+            <div class="usage-detail-grid">
+                <div class="usage-detail-card" id="deviceDetailCard">
+                    <div class="usage-detail-visual">
+                        <img id="detailImage" class="usage-detail-img" src="" alt="">
+                    </div>
+                    <div class="usage-detail-body">
+                        <div class="detail-header-flex">
+                            <h3 id="detailName" class="usage-detail-name">—</h3>
+                            <label class="simulator-toggle">
+                                <input type="checkbox" id="simTogglePower" checked>
+                                <span class="simulator-toggle__slider"></span>
+                            </label>
+                        </div>
+                        <div class="usage-basic-info" style="margin-bottom: 2rem;">
+                            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-bottom: 0.75rem;"><i
+                                    class="fa-solid fa-hard-drive"></i> بيانات الجهاز الأساسية:</p>
+                            <dl class="usage-dl usage-dl--readonly">
+                                <div>
+                                    <dt>القدرة (وات)</dt>
+                                    <dd id="baselineWatt">—</dd>
+                                </div>
+                                <div>
+                                    <dt>ساعات / يوم</dt>
+                                    <dd id="baselineHours">—</dd>
+                                </div>
+                                <div>
+                                    <dt>العدد</dt>
+                                    <dd id="baselineCount">—</dd>
+                                </div>
+                            </dl>
+                        </div>
+                        <hr style="border:0; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.5rem;">
+                        <div class="simulator-controls" id="simulatorControlsPane">
+                            <div class="sim-control-group">
+                                <div class="sim-control-label">
+                                    <span>ساعات التشغيل اليومية</span>
+                                    <span id="simHoursVal" class="sim-val-badge">0 ساعة</span>
+                                </div>
+                                <input type="range" id="simSliderHours" class="sim-range" min="0" max="24" step="0.5"
+                                    value="0">
+                            </div>
+                            <div class="sim-control-group">
+                                <div class="sim-control-label">
+                                    <span>قدرة الجهاز (وات)</span>
+                                </div>
+                                <div class="sim-number-input">
+                                    <button type="button" class="sim-num-btn" id="simWattMinus"><i
+                                            class="fa-solid fa-minus"></i></button>
+                                    <input type="number" id="simInputWatt" class="sim-input" min="0" max="10000"
+                                        step="50" value="0">
+                                    <button type="button" class="sim-num-btn" id="simWattPlus"><i
+                                            class="fa-solid fa-plus"></i></button>
+                                </div>
+                            </div>
+                            <div class="sim-baseline-box" id="simBaselineBox" hidden>
+                                <span class="sim-baseline-icon"><i class="fa-solid fa-piggy-bank"></i></span>
+                                <div class="sim-baseline-text">
+                                    <span class="sim-baseline-title" id="simBaselineTitle">توفير المحاكاة</span>
+                                    <strong class="sim-baseline-value" id="simBaselineValue">0 ج.م</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-success sim-save-btn" id="simSaveBtn" hidden>
+                            <i class="fa-solid fa-floppy-disk"></i> حفظ التعديلات للجهاز
+                        </button>
+                    </div>
+                </div>
+                <aside class="usage-tips" id="simulatorImpactPane" aria-labelledby="tips-heading">
+                    <h3 class="usage-tips__title" id="tips-heading"><i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                        أثر المحاكاة المباشر</h3>
+                    <div class="simulator-live-stats">
+                        <div class="sim-stat-row">
+                            <span>الاستهلاك الشهري للجهاز</span>
+                            <strong id="detailKwh">—</strong>
+                        </div>
+                        <div class="sim-stat-row sim-stat-row--accent">
+                            <span>تكلفة الجهاز التقديرية</span>
+                            <strong id="detailCost">—</strong>
+                        </div>
+                    </div>
+                    <ul class="usage-tips__list" id="tipsList"></ul>
+                </aside>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{% static 'js/usage-overview-v2.js' %}"></script>
+{% endblock %}

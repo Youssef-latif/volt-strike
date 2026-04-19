@@ -1,0 +1,25 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+{% if vs_stats %}
+<div style="display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px;margin-bottom:18px;">
+  <div style="padding:12px;border:1px solid #ddd;border-radius:8px;">
+    <strong>Total users</strong>
+    <div>{{ vs_stats.total_users }}</div>
+  </div>
+  <div style="padding:12px;border:1px solid #ddd;border-radius:8px;">
+    <strong>Total devices</strong>
+    <div>{{ vs_stats.total_devices }}</div>
+  </div>
+  <div style="padding:12px;border:1px solid #ddd;border-radius:8px;">
+    <strong>Users with devices</strong>
+    <div>{{ vs_stats.users_with_devices }}</div>
+  </div>
+  <div style="padding:12px;border:1px solid #ddd;border-radius:8px;">
+    <strong>Avg devices / user</strong>
+    <div>{{ vs_stats.avg_devices_per_user }}</div>
+  </div>
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}
